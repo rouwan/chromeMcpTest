@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP Demo - 待办事项</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📋 我的待办事项</h1>
+
+    <div class="input-group">
+      <input type="text" id="todoInput" placeholder="输入新待办..." />
+      <button id="addBtn" onclick="addTodo()">添加</button>
+    </div>
+
+    <ul id="todoList" class="todo-list">
+      <li class="todo-item">
+        <span>买牛奶</span>
+        <button class="delete-btn" onclick="removeTodo(0)">✕</button>
+      </li>
+    </ul>
+
+    <div class="stats">
+      <p>共 <span id="totalCount">0</span> 项，已完成 <span id="doneCount">0</span> 项</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>MCP 能力测试</title>
+<style>
+  body { font-family: sans-serif; padding: 40px; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 24px; max-width: 400px; }
+  .card h2 { margin-top: 0; }
+  .counter { font-size: 32px; font-weight: bold; margin: 16px 0; }
+  .btn { padding: 10px 24px; font-size: 16px; cursor: pointer; border: none; border-radius: 4px; }
+  .btn-primary { background: #4a90d9; color: white; }
+  .btn-danger { background: #e74c3c; color: white; }
+  /* ⚠️ 故意 Bug 1: 按钮颜色写错 */
+  .btn-reset { background: #f39c12; color: white; }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h2>🔢 计数器测试</h2>
+  <div class="counter" id="counter">0</div>
+  <button class="btn btn-primary" onclick="increment()">+1</button>
+  <button class="btn btn-danger" onclick="decremen()">-1</button>
+  <button class="btn btn-reset" onclick="resetCounter()">重置</button>
+</div>
+
+<script>
+  let count = 0;
+
+  function increment() {
+    count++;
+    console.log(`[计数器] +1 → 当前值: ${count}`);
+    updateDisplay();
+  }
+
+  function decrement() {
+    count--;
+    console.log(`[计数器] -1 → 当前值: ${count}`);
+    updateDisplay();
+  }
+
+  function resetCounter() {
+    console.log(`[计数器] 重置 → 当前值: 0 (重置前: ${count})`);
+    count = 0;
+    updateDisplay();
+  }
+
+  function updateDisplay() {
+    document.getElementById('counter').textContent = count;
+  }
+</script>
+
+</body>
+</html>

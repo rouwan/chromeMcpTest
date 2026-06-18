@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx:*)",
+      "Bash(node:*)",
+      "Bash(npm:*)",
+      "Bash(python:*)",
+      "Bash(dir:*)",
+      "Bash(mkdir:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(echo:*)",
+      "Bash(pwd)",
+      "Bash(chrome:*)",
+      "Bash(start:*)",
+      "mcp__chrome-devtools__*",
+      "ListMcpResources",
+      "ReadMcpResource",
+      "ListMCPTools"
+    ]
+  }
+}

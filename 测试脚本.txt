@@ -1,0 +1,125 @@
+============================================================
+Chrome DevTools MCP 端到端验证脚本
+============================================================
+
+重要：全程不需要你手动打开浏览器！
+MCP 会自动启动 Chrome（不可见窗口），你只需要按这个脚本逐项执行即可。
+
+
+一、你的任务总览
+────────────────────────────────
+
+你要模拟真实前端开发流程：
+1. 用 MCP 工具打开浏览器看页面 → 发现 bug
+2. 读源码定位问题 → 修 bug
+3. 再用 MCP 验证修复
+4. 全部完成后打印验收报告
+
+全程不要问我"要不要继续"，做完一项立刻做下一项。
+
+
+二、前置检查
+────────────────────────────────
+
+1. 确认服务器在线：
+   用 Bash 执行 curl http://localhost:3000/ ，应返回 200
+   如果连接失败，用 Bash 执行 node server.js 启动服务器
+
+2. 确认 MCP 可用：
+   调用 MCP 工具 navigate_page，type="url"，url="http://localhost:3000"
+   如果 navigate_page 不可用，说明 MCP 没连上，终止并告诉我：
+   "请在新终端执行 claude mcp add chrome-devtools npx chrome-devtools-mcp@latest --isolated，然后重试"
+
+   此时 Chrome 会由 MCP 自动启动（--isolated 模式，临时用户目录，不会影响你日常用的 Chrome）。
+   你不需要看到浏览器窗口——MCP 在后台控制它。
+
+
+三、任务列表
+────────────────────────────────
+
+
+▸ 任务 1：发现并修复 JS 控制台报错
+
+1. navigate_page 打开 http://localhost:3000
+2. list_console_messages，types=["error"]
+3. 你应该看到类似 "removTodo is not defined" 和 "updatStats is not defined"
+4. 打开 app.js，找到这两处拼写错误并修复：
+   - removTodo → removeTodo
+   - updatStats → updateStats
+5. navigate_page 刷新页面
+6. list_console_messages 再次检查，确认 error 数组为空
+
+验证标准：list_console_messages 返回 0 个 error
+
+
+▸ 任务 2：修复交互——删除按钮
+
+1. take_snapshot(verbose=true)，找到某个删除按钮（✕）的 uid
+2. click 点击该 uid
+3. take_screenshot 截图确认该项消失
+4. list_console_messages 确认无新报错
+
+验证标准：点击 ✕ 后对应待办项消失，无 JS 报错
+
+
+▸ 任务 3：修复交互——添加待办
+
+1. take_snapshot 找到输入框（input）的 uid
+2. fill 在输入框填入 "MCP 测试待办"
+3. take_snapshot 找到"添加"按钮的 uid
+4. click 点击添加按钮
+5. take_screenshot 截图确认新项出现在列表中
+6. list_console_messages 确认无报错
+
+验证标准：输入→点击→列表出现新项，无报错
+
+
+▸ 任务 4：修复布局——垂直居中
+
+1. take_screenshot 看整体页面
+2. 观察白色卡片是否在页面正中央（水平+垂直都居中）
+3. 如果卡片偏上：打开 styles.css，给 body 选择器加上 align-items: center
+   （body 已经是 display: flex + justify-content: center）
+4. navigate_page 刷新，take_screenshot 再次截图对比
+
+验证标准：截图显示白色卡片位于页面正中央
+
+
+▸ 任务 5：补充 CSS 过渡动画
+
+1. 打开 styles.css，找到 .todo-item 样式块
+2. 添加 transition: all 0.2s ease;
+3. navigate_page 刷新
+4. evaluate_script 执行以下函数验证 CSS 生效：
+   function="() => { const el = document.querySelector('.todo-item'); const s = window.getComputedStyle(el); return s.transition; }"
+5. 返回值应包含 "all 0.2s ease"
+
+验证标准：computed style 返回非空 transition 值
+
+
+四、验收清单（全部 ✓ 才算完成）
+────────────────────────────────
+
+[ ] curl localhost:3000 → 200
+[ ] navigate_page 正常打开页面
+[ ] list_console_messages 返回 0 error
+[ ] 输入文本 + 点击添加 → 新待办出现
+[ ] 点击删除按钮 → 对应待办消失
+[ ] 截图显示卡片垂直居中
+[ ] .todo-item computed transition 非空
+
+
+五、完成后打印以下报告
+────────────────────────────────
+
+MCP 端到端验证报告
+──────────────────
+server.js:        正常运行 / 异常（选一个）
+navigate_page:    通过 / 失败
+控制台 error:     X 个
+删除按钮:         正常 / 异常
+添加待办:         正常 / 异常
+垂直居中:         正常 / 异常
+CSS transition:   已生效 / 未生效
+──────────────────
+结论: 全部通过 / 存在未修复项（选一个）

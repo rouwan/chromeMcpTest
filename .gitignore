@@ -1,0 +1,4 @@
+node_modules/
+.chrome-mcp-profile/
+.claude-code-router/
+*.log
